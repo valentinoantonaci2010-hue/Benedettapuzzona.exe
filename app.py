@@ -5,7 +5,7 @@ from datetime import datetime
 from functools import wraps
 from flask import (
     Flask, request, render_template_string,
-    session, redirect, url_for
+    session, redirect, url_for, send_from_directory
 )
 
 app = Flask(__name__)
@@ -31,6 +31,10 @@ def solo_admin(f):
             return redirect(url_for("login_admin"))
         return f(*args, **kwargs)
     return decorated
+
+@app.route("/foto/<path:filename>")
+def foto(filename):
+    return send_from_directory(".", filename)
 
 CSS_BASE = """
 <style>
@@ -239,15 +243,15 @@ HTML_SURPRISE = f"""
 
         <div class="gallery">
             <div class="gallery-item">
-                <img src="https://wikimedia.org" alt="Shiva Concerto">
+                <img src="{{{{ img_shiva }}}}" alt="Shiva Concerto">
                 <span>🎧 Shiva</span>
             </div>
             <div class="gallery-item">
-                <img src="https://wikimedia.org" alt="Sushi">
+                <img src="{{{{ img_sushi }}}}" alt="Sushi">
                 <span>🍣 Sushi</span>
             </div>
             <div class="gallery-item">
-                <img src="https://wikimedia.org" alt="Peluche">
+                <img src="{{{{ img_peluche }}}}" alt="Peluche">
                 <span>🧸 Peluche</span>
             </div>
         </div>
@@ -362,7 +366,11 @@ def registrazione():
 
 @app.route("/sorpresa")
 def sorpresa():
-    return render_template_string(HTML_SURPRISE)
+    files = os.listdir(".")
+    img_shiva = next(("/foto/" + f for f in files if f.startswith("ab676")), "/foto/images.jpeg")
+    img_sushi = next(("/foto/" + f for f in files if "sushi" in f.lower()), "/foto/images.jpeg")
+    img_peluche = "/foto/images.jpeg"
+    return render_template_string(HTML_SURPRISE, img_shiva=img_shiva, img_sushi=img_sushi, img_peluche=img_peluche)
 
 @app.route("/login-admin", methods=["GET", "POST"])
 def login_admin():
