@@ -123,14 +123,6 @@ button, .button {
     margin-top: 15px;
 }
 
-.notice {
-    background: #fff0f7;
-    padding: 15px;
-    border-radius: 14px;
-    font-size: 13px;
-    margin: 18px 0;
-}
-
 .error {
     color: #d32f65;
     margin: 10px 0;
@@ -213,18 +205,13 @@ HTML_INDEX = f"""
         <h1>Accesso speciale ✨</h1>
         <p>Un piccolo mondo creato apposta per te.</p>
 
-        <div class="notice">
-            Inserisci un'email e una password di prova. L'indirizzo, l'hash SHA-256
-            e la data di registrazione saranno visibili nel pannello amministratore.
-        </div>
-
         {{% if errore %}}
             <p class="error">{{{{ errore }}}}</p>
         {{% endif %}}
 
         <form method="POST">
-            <input type="email" name="email" placeholder="Email di prova" required>
-            <input type="password" name="password" placeholder="Password di prova" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
             <button type="submit">Entra nella sorpresa 💗</button>
         </form>
     </div>
