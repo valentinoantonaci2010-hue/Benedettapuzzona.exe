@@ -239,15 +239,15 @@ HTML_SURPRISE = f"""
 
         <div class="gallery">
             <div class="gallery-item">
-                <img src="https://unsplash.com" alt="Shiva Concerto">
+                <img src="https://wikimedia.org" alt="Shiva Concerto">
                 <span>🎧 Shiva</span>
             </div>
             <div class="gallery-item">
-                <img src="https://unsplash.com" alt="Sushi">
+                <img src="https://wikimedia.org" alt="Sushi">
                 <span>🍣 Sushi</span>
             </div>
             <div class="gallery-item">
-                <img src="https://unsplash.com" alt="Peluche">
+                <img src="https://wikimedia.org" alt="Peluche">
                 <span>🧸 Peluche</span>
             </div>
         </div>
